@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SailBatical Landing Page – Wireframe</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #d9d9d9; }
+  body { font: 10px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 12mm; margin: 0 auto 8mm; background: #fff; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } .print-btn { display: none; } }
+  .print-btn { position: fixed; top: 4mm; right: 4mm; z-index: 10; background: #0b1f3a; color: #fff; border: 0; border-radius: 99px; padding: 3mm 6mm; font: 600 12px -apple-system, Arial, sans-serif; cursor: pointer; box-shadow: 0 2mm 6mm rgba(0,0,0,.25); }
+  .print-btn:focus-visible { outline: 3px solid #c9a25e; outline-offset: 2px; }
+  body { padding-top: 8mm; } @media print { body { padding-top: 0; } }
+
+  .page-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #0b1f3a; padding-bottom: 2mm; margin-bottom: 5mm; }
+  .page-head h2 { margin: 0; font-size: 13px; color: #0b1f3a; letter-spacing: .02em; }
+  .page-head span { color: #777; font-size: 9px; }
+  .page-foot { position: absolute; bottom: 7mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; color: #999; font-size: 8px; }
+
+  /* Layout: wireframe + notes column */
+  .layout { display: grid; grid-template-columns: 1fr 44mm; gap: 5mm; }
+  .notes { font-size: 8.5px; color: #444; }
+  .notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 3mm; }
+  .notes li { display: grid; grid-template-columns: 5mm 1fr; gap: 1.5mm; }
+  .notes b { display: block; color: #0b1f3a; }
+
+  /* Wireframe primitives */
+  .frame { border: 1px solid #999; background: #fff; }
+  .browser-bar { height: 5mm; background: #eee; border-bottom: 1px solid #ccc; display: flex; align-items: center; gap: 1.2mm; padding: 0 2mm; }
+  .browser-bar i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #bbb; display: block; }
+  .browser-bar span { margin-left: 3mm; background: #fff; border-radius: 1mm; padding: 0 2mm; font-size: 7px; color: #888; }
+  .sec { position: relative; padding: 4mm; border-bottom: 1px dashed #bbb; }
+  .sec:last-child { border-bottom: 0; }
+  .dark { background: #0b1f3a; color: #f4ede0; }
+  .sand { background: #f4ede0; }
+  .pin { position: absolute; top: 1.5mm; right: 1.5mm; width: 4.5mm; height: 4.5mm; border-radius: 50%; background: #c9a25e; color: #0b1f3a; font-weight: 700; font-size: 8px; display: grid; place-items: center; }
+  .notes .pin { position: static; }
+
+  .img { background: #e6e6e6; border: 1px solid #c4c4c4; position: relative; display: grid; place-items: center; color: #888; font-size: 7.5px; text-transform: uppercase; letter-spacing: .05em;
+    background-image: linear-gradient(to top right, transparent calc(50% - .5px), #c4c4c4 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), #c4c4c4 50%, transparent calc(50% + .5px)); }
+  .img span { background: #e6e6e6; padding: .5mm 1.5mm; }
+  .dark .img { background-color: #22395c; border-color: #3c557a; color: #b9c4d4;
+    background-image: linear-gradient(to top right, transparent calc(50% - .5px), #3c557a 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), #3c557a 50%, transparent calc(50% + .5px)); }
+  .dark .img span { background: #22395c; }
+
+  .eyebrow { font-size: 6.5px; letter-spacing: .14em; text-transform: uppercase; color: #a5823f; font-weight: 700; margin: 0 0 1mm; }
+  .dark .eyebrow { color: #c9a25e; }
+  .h1 { font: 700 17px/1.1 Georgia, serif; margin: 0 0 2mm; }
+  .h2 { font: 700 12.5px/1.15 Georgia, serif; margin: 0 0 2mm; color: #0b1f3a; }
+  .dark .h2 { color: #fff; }
+  .h3 { font: 700 9px/1.2 Georgia, serif; margin: 0 0 1mm; color: #0b1f3a; }
+  .center { text-align: center; }
+  .txt { font-size: 7.5px; color: #555; margin: 0 0 1.5mm; }
+  .dark .txt { color: #d8cfbf; }
+  .dark .form .txt { color: #555; }
+  .line { height: 1.6mm; background: #ddd; border-radius: 1mm; margin: 1.2mm 0; }
+  .dark .line { background: #34507a; }
+  .btn { display: inline-block; border-radius: 10mm; padding: 1.2mm 3.5mm; font-size: 7px; font-weight: 700; background: #0b1f3a; color: #fff; }
+  .btn.brass { background: #c9a25e; color: #0b1f3a; }
+  .btn.block { display: block; text-align: center; }
+  .row { display: grid; gap: 3mm; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid #ccc; border-radius: 1.5mm; padding: 2.5mm; background: #fff; }
+  .dark .card { background: transparent; border-color: #3c557a; }
+  .check { font-size: 7.5px; margin: .8mm 0; }
+  .check::before { content: "✓ "; color: #c9a25e; font-weight: 700; }
+  .dash::before { content: "– "; color: #999; }
+
+  /* Header */
+  .hdr { display: flex; justify-content: space-between; align-items: center; padding: 2.5mm 4mm; background: #081629; color: #f4ede0; }
+  .logo { font: 700 10px Georgia, serif; } .logo b { color: #c9a25e; }
+  .lang { border: 1px solid #667; border-radius: 10mm; padding: .5mm; font-size: 6.5px; display: inline-flex; }
+  .lang span { padding: .5mm 2mm; border-radius: 10mm; } .lang span:first-child { background: #f4ede0; color: #0b1f3a; font-weight: 700; }
+
+  /* Form */
+  .form { background: #f4ede0; color: #222; border-radius: 2mm; border-top: 1.2mm solid #c9a25e; padding: 3mm; }
+  .field { margin-bottom: 1.8mm; }
+  .field label { display: block; font-size: 6.5px; font-weight: 700; color: #0b1f3a; margin-bottom: .5mm; }
+  .field div { height: 4.2mm; border: 1px solid #8f8a7e; border-radius: 1mm; background: #fff; }
+  .field .ta { height: 8mm; }
+  .chips { display: flex; gap: 1mm; flex-wrap: wrap; }
+  .chips span { border: 1px solid #163a66; border-radius: 10mm; padding: .6mm 1.8mm; font-size: 6px; background: #fff; }
+  .chips span:first-child { background: #0b1f3a; color: #fff; }
+  .consent { font-size: 6px; display: flex; gap: 1mm; margin: 1.5mm 0 2mm; } .consent i { width: 2.4mm; height: 2.4mm; border: 1px solid #8f8a7e; flex: none; }
+
+  .stat b { display: block; font: 700 13px Georgia, serif; color: #c9a25e; }
+  .stat { font-size: 6.5px; color: #d8cfbf; text-align: center; }
+  .acc { border: 1px solid #cdb88f; border-radius: 1mm; padding: 1.6mm 2.5mm; font-size: 7.5px; font-weight: 700; color: #0b1f3a; background: #fff; display: flex; justify-content: space-between; margin-bottom: 1.2mm; }
+  .acc.open { background: #0b1f3a; color: #fff; }
+  .acc-body { font-size: 7px; color: #555; border: 1px solid #cdb88f; border-top: 0; margin: -1.2mm 0 1.2mm; padding: 1.5mm 2.5mm; background: #fff; }
+
+  /* Cover */
+  .cover h1 { font: 700 30px/1.1 Georgia, serif; color: #0b1f3a; margin: 30mm 0 3mm; }
+  .cover .sub { font-size: 13px; color: #555; margin: 0 0 12mm; }
+  .meta { display: grid; grid-template-columns: 38mm 1fr; gap: 2mm 4mm; font-size: 10px; border-top: 1px solid #ddd; padding-top: 6mm; }
+  .meta dt { color: #888; } .meta dd { margin: 0; color: #222; }
+  .toc { margin-top: 10mm; } .toc h3 { font-size: 11px; color: #0b1f3a; margin: 0 0 3mm; }
+  .toc ol { margin: 0; padding-left: 5mm; font-size: 10px; line-height: 1.9; }
+  .swatches { display: flex; gap: 3mm; margin-top: 10mm; }
+  .sw { width: 30mm; font-size: 8px; color: #555; } .sw div { height: 12mm; border-radius: 1.5mm; border: 1px solid #ddd; margin-bottom: 1mm; }
+
+  /* Phones */
+  .phones { display: flex; gap: 8mm; justify-content: center; }
+  .phone { width: 62mm; border: 2.5mm solid #1b1b1b; border-radius: 7mm; overflow: hidden; background: #fff; position: relative; }
+  .phone.has-sticky { padding-bottom: 13mm; }
+  .phones { align-items: flex-start; }
+  .phone .notch { height: 4mm; background: #1b1b1b; width: 22mm; margin: 0 auto; border-radius: 0 0 2.5mm 2.5mm; }
+  .sticky { position: absolute; left: 3mm; right: 3mm; bottom: 3mm; background: #c9a25e; color: #0b1f3a; text-align: center; font-weight: 700; font-size: 7.5px; padding: 2mm; border-radius: 10mm; box-shadow: 0 2mm 4mm rgba(0,0,0,.25); }
+  .cap { text-align: center; font-size: 8.5px; color: #555; margin-top: 2mm; }
+</style>
+</head>
+<body>
+<button class="print-btn" type="button" onclick="window.print()">Save as PDF</button>
+
+<!-- PAGE 1 · COVER -->
+<section class="page cover">
+  <div class="page-head"><h2>SailBatical</h2><span>Wireframe · v1</span></div>
+  <h1>Google Ads Landing Page<br>“Offshore Sea Miles”</h1>
+  <p class="sub">Single-page lead-generation layout. Desktop and mobile wireframes.</p>
+  <dl class="meta">
+    <dt>Goal</dt><dd>Collect leads (berth requests) with a contact form</dd>
+    <dt>Offer</dt><dd>7-day mile-building passages aboard Esperance (North Wind 47), Mediterranean</dd>
+    <dt>Target group</dt><dd>Sailors aged 30–45 in Switzerland who need sea miles for the offshore license (Sailing License B)</dd>
+    <dt>Languages</dt><dd>English (default), German (switch in header, <code>?lang=de</code>)</dd>
+    <dt>Primary conversion</dt><dd>Form submit → “generate_lead” event + Google Ads conversion</dd>
+    <dt>Tech</dt><dd>Vanilla HTML, CSS, JS · Bootstrap 5 · WCAG 2.x AA · schema.org (TouristTrip, FAQPage)</dd>
+    <dt>URL</dt><dd>sailbatical.life/offshore-miles/</dd>
+  </dl>
+  <div class="toc">
+    <h3>Page structure</h3>
+    <ol>
+      <li>Header: logo, language switch, CTA</li>
+      <li>Hero with lead form (above the fold)</li>
+      <li>Key facts</li>
+      <li>How it works (3 steps)</li>
+      <li>Passages (4 routes)</li>
+      <li>The yacht</li>
+      <li>What's included</li>
+      <li>Skipper and testimonial</li>
+      <li>FAQ</li>
+      <li>Final CTA and footer</li>
+    </ol>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#0b1f3a"></div>Navy #0B1F3A</div>
+    <div class="sw"><div style="background:#f4ede0"></div>Beige #F4EDE0</div>
+    <div class="sw"><div style="background:#e8dcc4"></div>Sand #E8DCC4</div>
+    <div class="sw"><div style="background:#c9a25e"></div>Brass #C9A25E</div>
+  </div>
+  <div class="page-foot"><span>SailBatical · Landing page wireframe</span><span>1 / 5</span></div>
+</section>
+
+<!-- PAGE 2 · DESKTOP 1 -->
+<section class="page">
+  <div class="page-head"><h2>Desktop · Above the fold to “How it works”</h2><span>1440 px</span></div>
+  <div class="layout">
+    <div class="frame">
+      <div class="browser-bar"><i></i><i></i><i></i><span>sailbatical.life/offshore-miles/</span></div>
+      <div class="hdr" style="position:relative">
+        <span class="logo">⛵ Sail<b>Batical</b></span>
+        <span style="display:flex;gap:2mm;align-items:center"><span class="lang"><span>EN</span><span>DE</span></span><span class="btn brass">Request a berth</span></span>
+        <span class="pin" style="right:auto;left:42%;top:50%;transform:translateY(-50%)">1</span>
+      </div>
+      <div class="sec dark" style="padding:6mm 4mm">
+        <span class="pin">2</span>
+        <div class="row" style="grid-template-columns:1.05fr 1fr;gap:5mm;align-items:center">
+          <div>
+            <p class="eyebrow">Offshore license · Sailing License B</p>
+            <p class="h1" style="color:#fff">Log your offshore <i style="color:#c9a25e">sea miles</i> in the Mediterranean</p>
+            <p class="txt">7-day passages aboard Esperance, a North Wind 47 blue-water yacht. Real night watches, small crew, every mile certified.</p>
+            <p class="check">Up to 430 nm per week, day &amp; night</p>
+            <p class="check">Max. 6 crew + experienced skipper</p>
+            <p class="check">From CHF 1,250 per berth</p>
+            <p class="txt" style="margin-top:3mm;font-style:italic">Background: full-bleed sailing photo with dark navy gradient</p>
+          </div>
+          <div class="form">
+            <p class="h3" style="font-size:10px">Request your berth</p>
+            <p class="txt">No obligation – reply within 24 h</p>
+            <div class="row c2" style="gap:2mm"><div class="field"><label>First name *</label><div></div></div><div class="field"><label>Last name *</label><div></div></div></div>
+            <div class="field"><label>Email *</label><div></div></div>
+            <div class="row c2" style="gap:2mm"><div class="field"><label>Phone</label><div></div></div><div class="field"><label>Preferred passage ▾</label><div></div></div></div>
+            <div class="field"><label>Sea miles still needed?</label><div class="chips" style="height:auto;border:0;background:none"><span>Under 300</span><span>300–600</span><span>Over 600</span><span>Don't know</span></div></div>
+            <div class="field"><label>Message</label><div class="ta"></div></div>
+            <div class="consent"><i></i>I agree to the privacy policy *</div>
+            <span class="btn block">Send request</span>
+          </div>
+        </div>
+      </div>
+      <div class="sec" style="background:#081629">
+        <span class="pin">3</span>
+        <div class="row c4">
+          <div class="stat"><b>1,000 nm</b>required for License B</div>
+          <div class="stat"><b>290–430 nm</b>per 7-day passage</div>
+          <div class="stat"><b>6</b>berths</div>
+          <div class="stat"><b>30 yrs</b>skipper at sea</div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="pin">4</span>
+        <div class="center"><p class="eyebrow">How it works</p><p class="h2">From request to logbook in three steps</p></div>
+        <div class="row c3" style="margin-top:2mm">
+          <div class="card"><b style="font:700 13px Georgia;color:#cdb88f">01</b><p class="h3">Send your request</p><div class="line"></div><div class="line" style="width:70%"></div></div>
+          <div class="card"><b style="font:700 13px Georgia;color:#cdb88f">02</b><p class="h3">Pick your passage</p><div class="line"></div><div class="line" style="width:70%"></div></div>
+          <div class="card"><b style="font:700 13px Georgia;color:#cdb88f">03</b><p class="h3">Sail &amp; log the miles</p><div class="line"></div><div class="line" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li><span class="pin">1</span><div><b>Sticky header</b>No navigation, so visitors don't leave the page. EN/DE switch and the brass CTA scroll to the form.</div></li>
+        <li><span class="pin">2</span><div><b>Hero + lead form</b>H1 matches the ad keywords. The form is visible without scrolling. Inline validation with error messages read out by screen readers. gclid/UTM captured in hidden fields.</div></li>
+        <li><span class="pin">3</span><div><b>Key facts</b>Quick proof points: miles required vs. miles per passage.</div></li>
+        <li><span class="pin">4</span><div><b>How it works</b>Lowers the barrier: request → choose → sail.</div></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="page-foot"><span>SailBatical · Landing page wireframe</span><span>2 / 5</span></div>
+</section>
+
+<!-- PAGE 3 · DESKTOP 2 -->
+<section class="page">
+  <div class="page-head"><h2>Desktop · Passages, yacht, inclusions</h2><span>1440 px</span></div>
+  <div class="layout">
+    <div class="frame">
+      <div class="sec sand">
+        <span class="pin">5</span>
+        <div class="center"><p class="eyebrow">Passages</p><p class="h2">Four routes, one goal: your miles</p><p class="txt">All passages 7 days · dates on request</p></div>
+        <div class="row c4" style="margin-top:2mm">
+          <div class="card" style="padding:0;overflow:hidden"><div class="img" style="height:16mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Mallorca</p><p class="txt">300 nm · 7 days</p><b style="font-size:7.5px">from CHF 1,290</b></div></div>
+          <div class="card" style="padding:0;overflow:hidden"><div class="img" style="height:16mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Costa Brava</p><p class="txt">290 nm · 7 days</p><b style="font-size:7.5px">from CHF 1,250</b></div></div>
+          <div class="card" style="padding:0;overflow:hidden;outline:1.2px solid #c9a25e"><div class="img" style="height:16mm;border:0"><span>Most miles</span></div><div style="padding:2mm"><p class="h3">Golfe du Lion</p><p class="txt">430 nm · 7 days</p><b style="font-size:7.5px">from CHF 1,490</b></div></div>
+          <div class="card" style="padding:0;overflow:hidden"><div class="img" style="height:16mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Côte d'Azur</p><p class="txt">300 nm · 7 days</p><b style="font-size:7.5px">from CHF 1,350</b></div></div>
+        </div>
+        <p class="center" style="margin:3mm 0 0"><span class="btn">Check availability</span></p>
+      </div>
+      <div class="sec">
+        <span class="pin">6</span>
+        <div class="row c2" style="align-items:center;gap:5mm">
+          <div class="img" style="height:42mm"><span>Yacht photo</span></div>
+          <div>
+            <p class="eyebrow">The yacht</p>
+            <p class="h2">Esperance – built for open water</p>
+            <div class="line"></div><div class="line"></div><div class="line" style="width:60%"></div>
+            <div class="row c3" style="margin-top:3mm;gap:2mm">
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Length</span><br><b>13.90 m</b></div>
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Beam</span><br><b>4.10 m</b></div>
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Draft</span><br><b>2.10 m</b></div>
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Berths</span><br><b>6 + skipper</b></div>
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Built</span><br><b>1988</b></div>
+              <div style="border-left:2px solid #c9a25e;padding-left:1.5mm"><span class="txt">Rig</span><br><b>Ketch</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sec dark">
+        <span class="pin">7</span>
+        <div class="center"><p class="eyebrow">Pricing</p><p class="h2">What's included in your berth</p></div>
+        <div class="row c2" style="margin-top:2mm">
+          <div class="card"><p class="h3" style="color:#c9a25e">Included</p>
+            <p class="check">Berth for the full passage</p><p class="check">Instruction &amp; watches with skipper</p><p class="check">Certified sea miles in logbook</p><p class="check">Linen, safety gear, life jacket</p><p class="check">Fuel &amp; harbour fees</p><p class="check">Final clean</p></div>
+          <div class="card"><p class="h3" style="color:#e8dcc4">Not included</p>
+            <p class="check dash">Travel to departure port</p><p class="check dash">Boat kitty (~CHF 18/day)</p><p class="check dash">Personal gear</p><p class="check dash">Travel &amp; cancellation insurance</p><p class="check dash">Exam fees</p></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li><span class="pin">5</span><div><b>Passages</b>4 cards with miles, days and price. “Most miles” badge on the 430 nm route. CTA goes back to the form.</div></li>
+        <li><span class="pin">6</span><div><b>The yacht</b>Builds trust in boat and safety. Real specs as a definition list.</div></li>
+        <li><span class="pin">7</span><div><b>Inclusions</b>Clear pricing answers a common objection before the visitor sends a request.</div></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="page-foot"><span>SailBatical · Landing page wireframe</span><span>3 / 5</span></div>
+</section>
+
+<!-- PAGE 4 · DESKTOP 3 -->
+<section class="page">
+  <div class="page-head"><h2>Desktop · Skipper, FAQ, closing CTA</h2><span>1440 px</span></div>
+  <div class="layout">
+    <div class="frame">
+      <div class="sec">
+        <span class="pin">8</span>
+        <div class="row" style="grid-template-columns:.8fr 1.2fr;gap:5mm;align-items:center">
+          <div class="img" style="height:50mm"><span>Skipper photo</span></div>
+          <div>
+            <p class="eyebrow">Your skipper</p>
+            <p class="h2">30 years at sea – and a passion for passing it on</p>
+            <div class="line"></div><div class="line"></div><div class="line" style="width:75%"></div>
+            <div style="background:#f4ede0;border-left:2px solid #c9a25e;padding:2.5mm;margin-top:3mm">
+              <p style="font:italic 9px/1.3 Georgia,serif;color:#0b1f3a;margin:0 0 1mm">“I came for the miles – and left with a piece of freedom I'll never give back.”</p>
+              <span class="txt">Crew member, Golfe du Lion passage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sec sand">
+        <span class="pin">9</span>
+        <div class="center"><p class="eyebrow">FAQ</p><p class="h2">Questions before you cast off</p></div>
+        <div style="max-width:78%;margin:2mm auto 0">
+          <div class="acc open">What is a mile-building passage and why do I need it? <span>–</span></div>
+          <div class="acc-body">For Sailing License B you must prove sea miles by day and at night …</div>
+          <div class="acc">How many miles do I log per passage? <span>+</span></div>
+          <div class="acc">What experience do I need? <span>+</span></div>
+          <div class="acc">What is included in the price? <span>+</span></div>
+          <div class="acc">What if the weather is bad? <span>+</span></div>
+        </div>
+      </div>
+      <div class="sec dark center" style="padding:8mm 4mm">
+        <span class="pin">10</span>
+        <p class="h2">Berths are limited to six per passage</p>
+        <p class="txt">Secure yours early – free and without obligation.</p>
+        <span class="btn brass">Request a berth</span>
+        <p class="txt" style="margin-top:2mm;font-style:italic">Background: night-sailing photo with navy overlay</p>
+      </div>
+      <div class="sec" style="background:#081629;color:#e8dcc4;display:flex;justify-content:space-between;font-size:7px">
+        <span>© 2026 SailBatical · Mile-building passages aboard Esperance</span>
+        <span>Legal notice · Privacy policy · Main website</span>
+      </div>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li><span class="pin">8</span><div><b>Skipper + testimonial</b>Shows the person behind the offer and adds social proof.</div></li>
+        <li><span class="pin">9</span><div><b>FAQ</b>Keyboard-accessible accordion. Content mirrored in FAQPage schema for search and AI answers.</div></li>
+        <li><span class="pin">10</span><div><b>Closing CTA</b>Scarcity (6 berths) and a last jump back to the form.</div></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="page-foot"><span>SailBatical · Landing page wireframe</span><span>4 / 5</span></div>
+</section>
+
+<!-- PAGE 5 · MOBILE -->
+<section class="page">
+  <div class="page-head"><h2>Mobile · 375 px</h2><span>Single column, form directly after hero copy</span></div>
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="hdr"><span class="logo">⛵ Sail<b>Batical</b></span><span class="lang"><span>EN</span><span>DE</span></span></div>
+        <div class="sec dark" style="padding:4mm">
+          <p class="eyebrow">Offshore license · License B</p>
+          <p class="h1" style="color:#fff;font-size:14px">Log your offshore <i style="color:#c9a25e">sea miles</i> in the Mediterranean</p>
+          <p class="txt">7-day passages aboard Esperance, a North Wind 47. Real night watches, every mile certified.</p>
+          <p class="check">Up to 430 nm per week</p>
+          <p class="check">Max. 6 crew + skipper</p>
+          <p class="check">From CHF 1,250</p>
+          <div class="form" style="margin-top:3mm">
+            <p class="h3">Request your berth</p>
+            <div class="field"><label>First name *</label><div></div></div>
+            <div class="field"><label>Last name *</label><div></div></div>
+            <div class="field"><label>Email *</label><div></div></div>
+            <div class="field"><label>Phone</label><div></div></div>
+            <div class="field"><label>Preferred passage ▾</label><div></div></div>
+            <div class="field"><label>Sea miles still needed?</label><div class="chips" style="height:auto;border:0;background:none"><span>Under 300</span><span>300–600</span><span>Over 600</span><span>Don't know</span></div></div>
+            <div class="field"><label>Message</label><div class="ta"></div></div>
+            <div class="consent"><i></i>I agree to the privacy policy *</div>
+            <span class="btn block">Send request</span>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Hero: headline, benefits and the full form</p>
+    </div>
+    <div>
+      <div class="phone has-sticky">
+        <div class="notch"></div>
+        <div class="hdr"><span class="logo">⛵ Sail<b>Batical</b></span><span class="lang"><span>EN</span><span>DE</span></span></div>
+        <div class="sec sand" style="padding:4mm">
+          <p class="eyebrow">Passages</p>
+          <p class="h2">Four routes, one goal</p>
+          <div class="card" style="padding:0;overflow:hidden;margin-bottom:2mm"><div class="img" style="height:20mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Mallorca</p><p class="txt">300 nm · 7 days · from CHF 1,290</p></div></div>
+          <div class="card" style="padding:0;overflow:hidden;margin-bottom:2mm"><div class="img" style="height:20mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Costa Brava</p><p class="txt">290 nm · 7 days · from CHF 1,250</p></div></div>
+          <div class="card" style="padding:0;overflow:hidden;outline:1.2px solid #c9a25e"><div class="img" style="height:20mm;border:0"><span>Most miles</span></div><div style="padding:2mm"><p class="h3">Golfe du Lion</p><p class="txt">430 nm · 7 days · from CHF 1,490</p></div></div>
+          <div class="card" style="padding:0;overflow:hidden;margin-top:2mm"><div class="img" style="height:20mm;border:0"><span>Photo</span></div><div style="padding:2mm"><p class="h3">Côte d'Azur</p><p class="txt">300 nm · 7 days · from CHF 1,350</p></div></div>
+          <p class="center" style="margin:3mm 0 0"><span class="btn">Check availability</span></p>
+        </div>
+        <div class="sticky">Request a berth</div>
+      </div>
+      <p class="cap">Sticky CTA at the bottom (hidden while the form is visible)</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>SailBatical · Landing page wireframe</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>
